@@ -92,10 +92,8 @@ def save_calendar_data():
     
     data = get_calendar_data()
     
-    # Ensure static directory exists
-    os.makedirs('static', exist_ok=True)
-    
-    file_path = os.path.join('static', 'schedule.json')
+    # Write to root directory for GitHub pages
+    file_path = 'schedule.json'
     try:
         with open(file_path, 'w', encoding='utf-8') as f:
             json.dump(data, f, ensure_ascii=False, indent=2)
