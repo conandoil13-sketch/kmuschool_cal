@@ -86,6 +86,22 @@ def get_calendar_data():
     except Exception as e:
         return {"error": str(e)}
 
-if __name__ == "__main__":
+def save_calendar_data():
     import json
-    print(json.dumps(get_calendar_data(), ensure_ascii=False, indent=2))
+    import os
+    
+    data = get_calendar_data()
+    
+    # Ensure static directory exists
+    os.makedirs('static', exist_ok=True)
+    
+    file_path = os.path.join('static', 'schedule.json')
+    try:
+        with open(file_path, 'w', encoding='utf-8') as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+        print(f"Successfully saved calendar data to {file_path}")
+    except Exception as e:
+        print(f"Error saving data: {e}")
+
+if __name__ == "__main__":
+    save_calendar_data()
